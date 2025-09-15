@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Nagorik Kontho Design System - Civic Tech Platform
+All colors MUST be HSL for consistent theming.
+*/
+
+@layer base {
+  :root {
+    /* Civic Tech Color Palette */
+    --background: 0 0% 100%;
+    --foreground: 217 33% 17%;
+    
+    /* Trust Blue - Democracy & Reliability */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 98%;
+    --primary-hover: 221 83% 45%;
+    
+    /* Hope Green - Progress & Success */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+    --success-light: 142 76% 45%;
+    
+    /* Attention Yellow - Alerts & Optimism */
+    --warning: 48 96% 53%;
+    --warning-foreground: 217 33% 17%;
+    --warning-light: 48 96% 65%;
+    
+    /* Corruption Red - Alerts & Critical Issues */
+    --danger: 0 74% 50%;
+    --danger-foreground: 0 0% 98%;
+    --danger-light: 0 74% 60%;
+    
+    /* Brand Colors - Logo Identity */
+    --brand-green: 140 80% 35%;
+    --brand-red: 0 85% 55%;
+    
+    /* Neutral System */
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 17%;
+    --muted: 210 40% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 217 33% 17%;
+    
+    /* Borders & Inputs */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 53%;
+    
+    /* Semantic Status Colors */
+    --status-pending: 43 74% 66%;
+    --status-progress: 221 83% 53%;
+    --status-resolved: 142 76% 36%;
+    --status-rejected: 0 74% 50%;
+    
+    /* Civic Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(221 83% 53%), hsl(142 76% 36%));
+    --gradient-trust: linear-gradient(90deg, hsl(221 83% 53%), hsl(221 83% 45%));
+    --gradient-success: linear-gradient(90deg, hsl(142 76% 36%), hsl(142 76% 45%));
+    
+    /* Shadows */
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-trust: 0 4px 14px 0 rgba(37, 99, 235, 0.15);
+    
+    /* Spacing & Layout */
+    --radius: 1rem;
+    --radius-lg: 1.5rem;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins font-semibold;
+  }
+}
+
+@layer components {
+  /* Civic Trust Components */
+  .civic-card {
+    @apply bg-card border border-border rounded-2xl shadow-[var(--shadow-card)] 
+           hover:shadow-[var(--shadow-lg)] transition-[var(--transition-smooth)];
+  }
+  
+  .trust-badge {
+    @apply bg-gradient-to-r from-primary to-primary-hover text-primary-foreground
+           px-3 py-1 rounded-full text-sm font-medium shadow-[var(--shadow-trust)];
+  }
+  
+  .status-chip {
+    @apply px-3 py-1 rounded-full text-xs font-medium transition-[var(--transition-smooth)];
+  }
+  
+  .status-pending {
+    @apply bg-warning/20 text-warning-foreground border border-warning/30;
+  }
+  
+  .status-progress {
+    @apply bg-primary/20 text-primary-foreground border border-primary/30;
+  }
+  
+  .status-resolved {
+    @apply bg-success/20 text-success-foreground border border-success/30;
+  }
+  
+  .status-rejected {
+    @apply bg-danger/20 text-danger-foreground border border-danger/30;
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .trust-gradient {
+    background: var(--gradient-trust);
+  }
+  
+  .success-gradient {
+    background: var(--gradient-success);
+  }
+  
+  /* Interactive Elements */
+  .hover-lift {
+    @apply transition-[var(--transition-smooth)] hover:-translate-y-1 hover:shadow-[var(--shadow-lg)];
+  }
+  
+  .hover-scale {
+    @apply transition-[var(--transition-bounce)] hover:scale-105;
+  }
+  
+  /* Bengali Typography Support */
+  .bangla-text {
+    @apply font-inter leading-relaxed;
+    font-feature-settings: "kern" 1, "liga" 1, "clig" 1;
+  }
+}
